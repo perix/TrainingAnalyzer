@@ -264,3 +264,52 @@ export const ANALYSIS_BUTTONS: AnalysisButton[] = [
     { type: "ANALYSIS_2000M", label: "Analisi 2000m", shortLabel: "2km" },
     { type: "ANALYSIS_5000M", label: "Analisi 5000m", shortLabel: "5km" },
 ];
+
+/**
+ * Dati di un singolo sprint rilevato
+ * Struttura estensibile per future colonne
+ */
+export interface SprintData {
+    sprintNumber: number;
+    startTime: string;
+    endTime: string;
+    startTimeFormatted: string;
+    endTimeFormatted: string;
+    duration: number;
+    durationFormatted: string;
+    distance: number;
+    avgPace: number;
+    avgPaceFormatted: string;
+    avgSpeed: number;
+}
+
+/**
+ * Analisi sprint salvata nel database
+ */
+export interface SprintAnalysis {
+    id?: string;
+    gpxFileId: string;
+    userId: string;
+    timeView: number;
+    deltaSpeed: number;
+    sprints: SprintData[];
+    createdAt?: string;
+}
+
+/**
+ * Colonna tabella sprint (architettura estensibile)
+ */
+export interface SprintColumn {
+    key: keyof SprintData;
+    label: string;
+    width?: string;
+}
+
+export const SPRINT_COLUMNS: SprintColumn[] = [
+    { key: "sprintNumber", label: "#", width: "40px" },
+    { key: "startTimeFormatted", label: "Inizio", width: "70px" },
+    { key: "endTimeFormatted", label: "Fine", width: "70px" },
+    { key: "durationFormatted", label: "Durata", width: "60px" },
+    { key: "distance", label: "Dist (m)", width: "70px" },
+    { key: "avgPaceFormatted", label: "Passo", width: "65px" },
+];

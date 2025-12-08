@@ -1,0 +1,11 @@
+Crea una pagina di dettaglio seguendo le linee guida dello schema grafico allegato in cui crei una tabella di analisi di dettaglio del percorso registrato nel GPX. 
+Dovrai creare un algoritmo che segua i seguenti principi:
+1) considerare tutti i punti e calcolando per ciascuno la velocità associata. 
+2) Quando determini un incremento della velocità consistente di almeno 8%-10% (delta_speed), allora puoi considerare quello l'inizio di uno sprint. Analogamente un decremento di almeno delta_speed lo puoi considerare come la fine dello sprint. 
+3) Per evitare dati spuri che possono essere presenti nel gpx considera la media della velocità su almeno 10 secondi (time_view).
+
+Fai in modo che l'utente fissi i valori di time_view e delta_speed prima che l'analisi cominci in modo che 
+
+Dopo la visualizzazione dell'analisi deve essere possibile fare un adjustment dei valori time_view e delta_speed e ripetere l'analisi e ottenere i risultati di refresh.
+
+L'analisi di dettaglio deve essere "scatenata" attraverso la pressione di un pulsante presente nella dashboard tramite l'icona che ti ho allegato "Button_Analysis.png"

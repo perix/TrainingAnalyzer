@@ -14,6 +14,7 @@ import { calculateMetrics } from "@/lib/gpx/metrics";
 import ActivityMap from "@/components/map/ActivityMap";
 import ActivityStats, { SplitsTable } from "@/components/analysis/ActivityStats";
 import ChatInterface from "@/components/chat/ChatInterface";
+import SprintAnalysisPanel from "@/components/analysis/SprintAnalysisPanel";
 import type { GpxData, ActivityMetrics, ChatMessage } from "@/types";
 
 /**
@@ -288,12 +289,27 @@ export default function AnalysisPage() {
                             </section>
                         </div>
 
-                        {/* Colonna destra: Chat AI */}
+                        {/* Colonna destra: Chat AI + Sprint Analysis */}
                         <div style={{ position: "sticky", top: "80px", height: "fit-content" }}>
-                            <h3 style={{ marginBottom: "var(--spacing-md)" }}>Analisi AI</h3>
+                            {/* Header con titolo e pulsante sprint affiancati */}
+                            <div style={{ marginBottom: "var(--spacing-md)", position: "relative" }}>
+                                <div style={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: "var(--spacing-md)",
+                                }}>
+                                    <h3 style={{ margin: 0 }}>Analisi AI</h3>
+                                    <SprintAnalysisPanel
+                                        trackPoints={gpxData.trackPoints}
+                                        gpxFileId={gpxFileId}
+                                        activityName={gpxData.name}
+                                        inline={true}
+                                    />
+                                </div>
+                            </div>
 
                             {!apiKey ? (
-                                <div className="card card-body">
+                                <div className="card card-body" style={{ marginTop: "var(--spacing-md)" }}>
                                     <div className="alert alert-warning">
                                         <strong>API Key non configurata</strong>
                                         <p style={{ marginBottom: 0, marginTop: "var(--spacing-xs)" }}>
@@ -303,14 +319,16 @@ export default function AnalysisPage() {
                                     </div>
                                 </div>
                             ) : (
-                                <ChatInterface
-                                    gpxFileId={gpxFileId}
-                                    gpxSummary={gpxSummary}
-                                    apiKey={apiKey}
-                                    onChatUpdate={(messages: ChatMessage[]) => {
-                                        console.log("Chat aggiornata:", messages.length, "messaggi");
-                                    }}
-                                />
+                                <div style={{ marginTop: "var(--spacing-md)" }}>
+                                    <ChatInterface
+                                        gpxFileId={gpxFileId}
+                                        gpxSummary={gpxSummary}
+                                        apiKey={apiKey}
+                                        onChatUpdate={(messages: ChatMessage[]) => {
+                                            console.log("Chat aggiornata:", messages.length, "messaggi");
+                                        }}
+                                    />
+                                </div>
                             )}
                         </div>
                     </div>
